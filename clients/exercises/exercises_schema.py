@@ -68,3 +68,10 @@ class CreateExerciseResponseSchema(BaseModel):
     Описание структуры ответа создания задания.
     """
     exercise: ExerciseSchema
+
+
+class GetExerciseResponseSchema(BaseModel):
+    """
+    Описание структуры ответа на получение задания.
+    """
+    exercise: ExerciseSchema
