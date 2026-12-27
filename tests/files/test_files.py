@@ -23,9 +23,12 @@ from allure import severity_level
 @allure.tag(AllureTag.REGRESSION, AllureTag.FILES)
 @allure.epic(AllureEpic.LMS)
 @allure.feature(AllureFeature.FILES)
+@allure.parent_suite(AllureEpic.LMS)
+@allure.suite(AllureFeature.FILES)
 class TestFiles:
     @allure.tag(AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
+    @allure.sub_suite(AllureStory.CREATE_ENTITY)
     @allure.title("Create file")
     @allure.severity(severity_level.BLOCKER)
     def test_create_file(self, files_client: FilesClient):
@@ -40,6 +43,7 @@ class TestFiles:
 
     @allure.title("Get file")
     @allure.story(AllureStory.GET_ENTITY)
+    @allure.sub_suite(AllureStory.GET_ENTITY)
     @allure.tag(AllureTag.GET_ENTITY)
     @allure.severity(severity_level.NORMAL)
     def test_get_file(self, files_client: FilesClient, function_file: FileFixture):
@@ -52,6 +56,7 @@ class TestFiles:
 
     @allure.title("Create file with empty filename")
     @allure.story(AllureStory.VALIDATE_ENTITY)
+    @allure.sub_suite(AllureStory.VALIDATE_ENTITY)
     @allure.tag(AllureTag.VALIDATE_ENTITY)
     @allure.severity(severity_level.NORMAL)
     def test_create_file_with_empty_filename(self, files_client: FilesClient):
@@ -67,6 +72,7 @@ class TestFiles:
 
     @allure.title("Create file with empty directory")
     @allure.story(AllureStory.VALIDATE_ENTITY)
+    @allure.sub_suite(AllureStory.VALIDATE_ENTITY)
     @allure.tag(AllureTag.VALIDATE_ENTITY)
     @allure.severity(severity_level.NORMAL)
     def test_create_file_with_empty_directory(self, files_client: FilesClient):
@@ -82,6 +88,7 @@ class TestFiles:
 
     @allure.title("Delete file")
     @allure.story(AllureStory.DELETE_ENTITY)
+    @allure.sub_suite(AllureStory.DELETE_ENTITY)
     @allure.tag(AllureTag.DELETE_ENTITY)
     @allure.severity(severity_level.NORMAL)
     def test_delete_file(self, files_client: FilesClient, function_file: FileFixture):
@@ -98,6 +105,7 @@ class TestFiles:
 
     @allure.title("Get file with incorrect file id")
     @allure.story(AllureStory.VALIDATE_ENTITY)
+    @allure.sub_suite(AllureStory.VALIDATE_ENTITY)
     @allure.tag(AllureTag.VALIDATE_ENTITY)
     @allure.severity(severity_level.NORMAL)
     def test_get_file_with_incorrect_file_id(self, files_client: FilesClient):

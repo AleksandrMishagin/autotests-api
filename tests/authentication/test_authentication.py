@@ -19,8 +19,11 @@ from allure import severity_level
 @allure.tag(AllureTag.REGRESSION, AllureTag.AUTHENTICATION)
 @allure.epic(AllureEpic.LMS)
 @allure.feature(AllureFeature.AUTHENTICATION)
+@allure.parent_suite(AllureEpic.LMS)
+@allure.suite(AllureFeature.AUTHENTICATION)
 class TestAuthentication:
     @allure.story(AllureStory.LOGIN)
+    @allure.sub_suite(AllureStory.LOGIN)
     @allure.title("Login with correct email and password")
     @allure.severity(severity_level.BLOCKER)
     def test_login(self, function_user: UserFixture, authentication_client: AuthenticationClient):

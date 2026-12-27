@@ -24,11 +24,14 @@ from allure import severity_level
 @allure.tag(AllureTag.USERS, AllureTag.REGRESSION)
 @allure.epic(AllureEpic.LMS)
 @allure.feature(AllureFeature.USERS)
+@allure.parent_suite(AllureEpic.LMS)
+@allure.suite(AllureFeature.USERS)
 class TestUsers:
     @pytest.mark.parametrize("email_domain", ["mail.ru", "gmail.com", "example.com"])
     @allure.title("Create user")
     @allure.tag(AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
+    @allure.sub_suite(AllureStory.CREATE_ENTITY)
     @allure.severity(severity_level.BLOCKER)
     def test_create_user(self,
                          email_domain: str,
@@ -48,6 +51,7 @@ class TestUsers:
     @allure.title("Get user me")
     @allure.tag(AllureTag.GET_ENTITY)
     @allure.story(AllureStory.GET_ENTITY)
+    @allure.sub_suite(AllureStory.GET_ENTITY)
     @allure.severity(severity_level.CRITICAL)
     def test_get_user_me(
             self,

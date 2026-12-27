@@ -25,10 +25,13 @@ from allure import severity_level
 @allure.tag(AllureTag.REGRESSION, AllureTag.EXERCISES)
 @allure.epic(AllureEpic.LMS)
 @allure.feature(AllureFeature.EXERCISES)
+@allure.parent_suite(AllureEpic.LMS)
+@allure.suite(AllureFeature.EXERCISES)
 class TestExercises:
     @allure.title("Create exercise")
     @allure.tag(AllureTag.CREATE_ENTITY)
     @allure.story(AllureStory.CREATE_ENTITY)
+    @allure.sub_suite(AllureStory.CREATE_ENTITY)
     @allure.severity(severity_level.BLOCKER)
     def test_create_exercise(
         self,
@@ -49,6 +52,7 @@ class TestExercises:
     @allure.title("Get exercise")
     @allure.tag(AllureTag.GET_ENTITY)
     @allure.story(AllureStory.GET_ENTITY)
+    @allure.sub_suite(AllureStory.GET_ENTITY)
     @allure.severity(severity_level.BLOCKER)
     def test_get_exercise(
             self,
@@ -66,6 +70,7 @@ class TestExercises:
     @allure.title("Update exercise")
     @allure.tag(AllureTag.UPDATE_ENTITY)
     @allure.story(AllureStory.UPDATE_ENTITY)
+    @allure.sub_suite(AllureStory.UPDATE_ENTITY)
     @allure.severity(severity_level.CRITICAL)
     def test_update_exercise(
             self,
@@ -87,6 +92,7 @@ class TestExercises:
     @allure.title("Delete exercise")
     @allure.tag(AllureTag.DELETE_ENTITY)
     @allure.story(AllureStory.DELETE_ENTITY)
+    @allure.sub_suite(AllureStory.DELETE_ENTITY)
     @allure.severity(severity_level.CRITICAL)
     def test_delete_exercise(
             self,
@@ -111,6 +117,7 @@ class TestExercises:
     @allure.title("Get exercises")
     @allure.tag(AllureTag.GET_ENTITIES)
     @allure.story(AllureStory.GET_ENTITIES)
+    @allure.sub_suite(AllureStory.GET_ENTITIES)
     @allure.severity(severity_level.BLOCKER)
     def test_get_exercises(
             self,
